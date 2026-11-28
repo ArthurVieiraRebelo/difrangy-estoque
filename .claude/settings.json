@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Bash(cat *.env)",
+      "Bash(cat *.env *)",
+      "Bash(head *.env)",
+      "Bash(head *.env *)",
+      "Bash(tail *.env)",
+      "Bash(tail *.env *)",
+      "Bash(less *.env)",
+      "Bash(less *.env *)",
+      "Bash(grep *.env)",
+      "Bash(grep *.env *)",
+      "Bash(git push:*)"
+    ]
+  }
+}
