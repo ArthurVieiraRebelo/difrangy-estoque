@@ -54,3 +54,8 @@ Não documentado (roda localmente num computador da fábrica com `python app.py`
   - mexer fora do escopo pedido;
   - haver 2 ou mais caminhos com consequências diferentes.
 - Ao perguntar: no máximo 3 opções, indicar a recomendada com o motivo em uma linha, e esperar minha resposta.
+
+## Regras de negócio
+- Antes de mexer em regra, cálculo, permissão ou fluxo, ler docs/REGRAS_DE_NEGOCIO.md.
+- Se o código contradisser esse arquivo, parar e me avisar antes de agir.
+- Quando uma regra mudar por pedido meu, atualizar o arquivo no mesmo trabalho.
