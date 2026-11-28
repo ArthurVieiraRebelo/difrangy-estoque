@@ -149,14 +149,14 @@ Usuários (admin): criar, mudar perfil, ativar/desativar, redefinir senha ("Pass
 - `estoque.db`, `.chave_secreta` e `backups/` (dados reais da fábrica).
 - Retenção de 30 backups.
 
-## 11. Pontos a confirmar
+## 11. Comportamentos atuais a revisar
 
-1. `banco.py:55-66` — rolo só recebe entrada por "Ajuste" (só admin); operador não consegue devolver metros a um rolo. É o desejado?
-2. `backup.py:24` — backups ficam no mesmo computador do banco. Existe cópia fora dele (pendrive, nuvem)?
-3. `app.py` (sem ocorrência de `csrf`) — formulários POST não têm token CSRF; só `SameSite=Lax` (`app.py:59`). Aceitável na rede local?
-4. `banco.py:209-222` — código automático usa só 2 letras da cor: "Azul" e "Azul-claro" do mesmo modelo/tamanho dão o mesmo código e o segundo exige código manual. Mantém?
-5. `usuarios.py:25` — senha mínima de 6 caracteres, sem limite de tentativas de login (`app.py:132-145`). Suficiente?
-6. `banco.py:399-412` — pijama com saldo 0 conta como "estoque baixo"; rolo zerado não conta. Diferença intencional?
-7. `banco.py:640-668` — relatórios contam só `corte` e `venda`; perdas não entram. Precisa de relatório de perdas?
-8. `app.py:575-576` — backup automático depende de subir por `python app.py`. Como o sistema é iniciado na fábrica (atalho, serviço, início automático)?
-9. `CLAUDE.md` (Deploy) — computador, sistema operacional e forma de atualização do código na fábrica não estão documentados.
+1. `banco.py:55-68` — entrada em rolo só tem o motivo "Ajuste", restrito ao admin; o operador não registra entrada em rolo.
+2. `backup.py:24` — os backups são gravados em `backups/`, na mesma pasta do sistema, salvo se `ESTOQUE_BACKUPS` apontar para outro lugar.
+3. `app.py:59` — a sessão usa `SESSION_COOKIE_SAMESITE = "Lax"`; os formulários POST não têm token CSRF (não há ocorrência de `csrf` em `app.py` nem em `templates/`).
+4. `banco.py:209-222` — o código automático usa 3 letras do modelo, 3 do tamanho e 2 da cor; cores com as mesmas 2 primeiras letras (ex.: "Azul" e "Azul-claro") geram o mesmo código e o segundo cadastro é recusado (`banco.py:478-481`).
+5. `usuarios.py:25` — senha mínima de 6 caracteres; `app.py:132-145` não limita tentativas de login.
+6. `banco.py:399-412` — no painel, pijama com saldo 0 conta como baixo (`quantidade <= 5`); rolo só entra na conta se `metragem_atual > 0`.
+7. `banco.py:640-668` — os relatórios mensais somam só saídas com motivo `corte` (tecido) e `venda` (pijama); perdas e ajustes não entram.
+8. `app.py:575-576` — o backup automático é ligado no bloco `if __name__ == "__main__"`; só roda quando o sistema é iniciado por `python app.py`.
+9. Computador, sistema operacional e forma de atualização na fábrica: não consta no repositório.
